@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gentleman's Barber Shop — Phoenix, AZ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --brand:       #8B6914;
+      --brand-light: #C49A2A;
+      --brand-dark:  #5C4509;
+      --surface:     #0E0C09;
+      --surface-el:  #1A1710;
+      --surface-fl:  #252218;
+      --text:        #F0EAD6;
+      --text-muted:  #9A9078;
+      --radius:      10px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--surface);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* noise overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    }
+
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; letter-spacing: -0.02em; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(14, 12, 9, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(139, 105, 20, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-light);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 200ms ease;
+    }
+
+    .nav-links a:hover { color: var(--brand-light); }
+    .nav-links a:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 4px; border-radius: 2px; }
+
+    .nav-cta {
+      background: var(--brand) !important;
+      color: var(--text) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: var(--radius);
+      transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease !important;
+      box-shadow: 0 2px 8px rgba(139,105,20,0.3);
+    }
+
+    .nav-cta:hover {
+      background: var(--brand-light) !important;
+      color: var(--surface) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 16px rgba(139,105,20,0.45) !important;
+    }
+
+    .nav-cta:active { transform: translateY(0); }
+
+    /* ── Hero ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 1.5rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(139,105,20,0.18) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(92,69,9,0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 60%, rgba(139,105,20,0.08) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      border: 1px solid rgba(196,154,42,0.35);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text);
+      max-width: 14ch;
+      margin: 0 auto 1.5rem;
+      animation: fadeUp 0.6s 0.1s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .hero-title span { color: var(--brand-light); }
+
+    .hero-sub {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 44ch;
+      margin: 0 auto 2.5rem;
+      line-height: 1.75;
+      animation: fadeUp 0.6s 0.2s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: var(--text);
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(139,105,20,0.3), 0 12px 32px rgba(139,105,20,0.15);
+      transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--brand-light);
+      color: var(--surface);
+      transform: translateY(-2px);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3), 0 8px 24px rgba(139,105,20,0.4), 0 24px 48px rgba(139,105,20,0.2);
+    }
+
+    .btn-primary:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+    .btn-primary:active { transform: translateY(1px); box-shadow: 0 1px 4px rgba(139,105,20,0.2); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 0.875rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border: 1px solid rgba(240,234,214,0.15);
+      cursor: pointer;
+      transition: color 200ms ease, border-color 200ms ease, transform 200ms ease;
+    }
+
+    .btn-ghost:hover { color: var(--text); border-color: rgba(240,234,214,0.35); transform: translateY(-1px); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+    .btn-ghost:active { transform: translateY(0); }
+
+    .hero-bar {
+      display: flex;
+      gap: 2.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(240,234,214,0.08);
+      animation: fadeUp 0.6s 0.4s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: var(--brand-light); display: block; }
+    .hero-stat-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+    /* ── Booking Section ── */
+    #booking { background: var(--surface-el); padding: 6rem 1.5rem; }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) { .booking-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .booking-info-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(139,105,20,0.12);
+      border: 1px solid rgba(139,105,20,0.25);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .booking-form {
+      background: var(--surface-fl);
+      border: 1px solid rgba(139,105,20,0.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.3), 0 16px 48px rgba(0,0,0,0.2);
+    }
+
+    .booking-form-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+    }
+
+    .booking-form-sub {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      background: var(--surface-el);
+      border: 1px solid rgba(139,105,20,0.2);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color 200ms ease, box-shadow 200ms ease;
+      width: 100%;
+      -webkit-appearance: none;
+    }
+
+    .form-input::placeholder { color: rgba(154,144,120,0.5); }
+    .form-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(139,105,20,0.15); }
+
+    .form-input option { background: var(--surface-el); color: var(--text); }
+
+    .form-submit {
+      width: 100%;
+      margin-top: 1.5rem;
+      background: var(--brand);
+      color: var(--text);
+      padding: 1rem;
+      border-radius: var(--radius);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(139,105,20,0.3);
+      transition: background 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .form-submit:hover { background: var(--brand-light); color: var(--surface); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(139,105,20,0.4); }
+    .form-submit:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 3px; }
+    .form-submit:active { transform: translateY(0); }
+
+    .booking-features { display: flex; flex-direction: column; gap: 1.75rem; margin-top: 2.5rem; }
+
+    .booking-feature { display: flex; gap: 1.25rem; align-items: flex-start; }
+
+    .booking-feature-icon {
+      width: 44px; height: 44px;
+      background: rgba(139,105,20,0.12);
+      border: 1px solid rgba(139,105,20,0.2);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .booking-feature-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+    .booking-feature-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Confirmation toast ── */
+    #toast {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      background: var(--surface-fl);
+      border: 1px solid rgba(139,105,20,0.35);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      z-index: 9998;
+      transform: translateY(120%);
+      transition: transform 400ms cubic-bezier(0.34,1.56,0.64,1);
+      max-width: 340px;
+    }
+
+    #toast.show { transform: translateY(0); }
+
+    .toast-icon { font-size: 1.5rem; flex-shrink: 0; }
+    .toast-title { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+    .toast-sub { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* ── Section common ── */
+    section { padding: 6rem 1.5rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--brand-light); margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--text); margin-bottom: 1rem; line-height: 1.15;
+    }
+
+    .section-sub { font-size: 1.0625rem; color: var(--text-muted); max-width: 50ch; line-height: 1.75; }
+
+    /* ── Services ── */
+    #services { background: var(--surface-el); }
+    .services-header { margin-bottom: 3.5rem; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: var(--surface-fl);
+      border: 1px solid rgba(139,105,20,0.15);
+      border-radius: 14px;
+      padding: 2rem;
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.15);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139,105,20,0.4);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25), 0 12px 32px rgba(139,105,20,0.15), 0 24px 48px rgba(0,0,0,0.2);
+    }
+
+    .service-icon {
+      width: 48px; height: 48px;
+      background: rgba(139,105,20,0.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 1.25rem; font-size: 1.5rem;
+    }
+
+    .service-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; color: var(--text); margin-bottom: 0.5rem; }
+    .service-desc { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+
+    /* ── About ── */
+    #about { background: var(--surface); }
+
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .about-img-wrap {
+      position: relative; border-radius: 16px; overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.4), 0 24px 64px rgba(0,0,0,0.5);
+    }
+
+    .about-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms ease; }
+    .about-img-wrap:hover img { transform: scale(1.03); }
+
+    .about-img-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,12,9,0.6) 0%, transparent 50%);
+      mix-blend-mode: multiply;
+    }
+
+    .about-accent { display: inline-block; width: 48px; height: 3px; background: var(--brand); border-radius: 999px; margin-bottom: 1.5rem; }
+    .about-text p { color: var(--text-muted); line-height: 1.8; margin-bottom: 1rem; font-size: 1.0625rem; }
+
+    /* ── Hours & Info ── */
+    #info { background: var(--surface-el); }
+
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    @media (max-width: 768px) { .info-grid { grid-template-columns: 1fr; gap: 3rem; } }
+
+    .hours-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .hours-table tr { border-bottom: 1px solid rgba(240,234,214,0.06); }
+    .hours-table tr:last-child { border-bottom: none; }
+    .hours-table td { padding: 0.75rem 0; font-size: 0.9375rem; color: var(--text-muted); }
+    .hours-table td:first-child { color: var(--text); font-weight: 500; }
+    .hours-table td:last-child { text-align: right; }
+    .hours-table .closed { color: rgba(154,144,120,0.5); }
+    .hours-today td { color: var(--brand-light) !important; }
+
+    .location-card { background: var(--surface-fl); border: 1px solid rgba(139,105,20,0.15); border-radius: 14px; padding: 2.5rem; margin-top: 2rem; }
+
+    .location-detail { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 1.5rem; }
+    .location-detail:last-child { margin-bottom: 0; }
+
+    .location-icon { width: 40px; height: 40px; background: rgba(139,105,20,0.12); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.1rem; }
+
+    .location-detail-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+    .location-detail-value { font-size: 1rem; color: var(--text); font-weight: 500; }
+    .location-detail-value a { color: var(--text); text-decoration: none; transition: color 200ms ease; }
+    .location-detail-value a:hover { color: var(--brand-light); }
+    .location-detail-value a:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 2px; border-radius: 2px; }
+
+    /* ── CTA ── */
+    #cta { background: var(--surface); text-align: center; padding: 6rem 1.5rem; position: relative; overflow: hidden; }
+
+    #cta::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(139,105,20,0.2) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .cta-title { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 900; margin-bottom: 1.25rem; }
+    .cta-sub { font-size: 1.125rem; color: var(--text-muted); margin-bottom: 2.5rem; max-width: 40ch; margin-left: auto; margin-right: auto; }
+
+    /* ── Footer ── */
+    footer { background: var(--surface-el); border-top: 1px solid rgba(240,234,214,0.06); padding: 3rem 1.5rem; }
+
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+
+    .footer-brand { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--brand-light); }
+    .footer-copy { font-size: 0.85rem; color: var(--text-muted); }
+
+    .footer-links { display: flex; gap: 1.5rem; list-style: none; }
+    .footer-links a { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; transition: color 200ms ease; }
+    .footer-links a:hover { color: var(--brand-light); }
+    .footer-links a:focus-visible { outline: 2px solid var(--brand-light); outline-offset: 2px; border-radius: 2px; }
+
+    /* ── Animations ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 600ms ease, transform 600ms cubic-bezier(0.34,1.56,0.64,1);
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 640px) { nav { padding: 1rem 1.25rem; } .nav-links { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- Confirmation toast -->
+  <div id="toast" role="alert" aria-live="polite">
+    <div class="toast-icon">✅</div>
+    <div>
+      <div class="toast-title">Request Sent!</div>
+      <div class="toast-sub">We'll call you to confirm your appointment shortly.</div>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav aria-label="Main navigation">
+    <a href="#" class="nav-logo">Gentleman's</a>
+    <ul class="nav-links">
+      <li><a href="#booking">Book</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#info">Hours</a></li>
+      <li><a href="#booking" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="hero-eyebrow">Est. in Phoenix, AZ</div>
+      <div style="font-family:'Playfair Display',serif;font-size:clamp(0.85rem,1.5vw,1.1rem);font-weight:700;letter-spacing:0.25em;text-transform:uppercase;color:var(--brand-light);margin-bottom:0.75rem;animation:fadeUp 0.6s 0.05s cubic-bezier(0.34,1.56,0.64,1) both;">Gentleman's Barber Shop</div>
+      <h1 class="hero-title">The Art of the <span>Gentleman's</span> Cut</h1>
+      <p class="hero-sub">Classic barbering craftsmanship on E Thomas Rd — scissor cuts, fades, hot towel shaves, and more.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Book Appointment
+        </a>
+        <a href="tel:6022637643" class="btn-ghost">Call (602) 263-7643</a>
+      </div>
+      <div class="hero-bar">
+        <div class="hero-stat"><span class="hero-stat-num">4.8★</span><span class="hero-stat-label">Rating</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">55+</span><span class="hero-stat-label">Reviews</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">6</span><span class="hero-stat-label">Days a Week</span></div>
+        <div class="hero-stat"><span class="hero-stat-num">PHX</span><span class="hero-stat-label">Phoenix, AZ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking">
+    <div class="container">
+      <div class="booking-grid">
+        <!-- Left: info -->
+        <div class="reveal">
+          <div class="booking-info-tag">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book a Visit
+          </div>
+          <p class="section-label">No Waiting Around</p>
+          <h2 class="section-title">Request Your<br>Appointment</h2>
+          <p class="section-sub" style="margin-bottom:2rem;">Fill out the form and we'll call you to confirm your time slot. Walk-ins always welcome too.</p>
+
+          <div class="booking-features">
+            <div class="booking-feature">
+              <div class="booking-feature-icon">⚡</div>
+              <div>
+                <div class="booking-feature-title">Same-Day Available</div>
+                <div class="booking-feature-desc">We often have same-day slots. Call us directly for fastest booking.</div>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <div class="booking-feature-icon">🚶</div>
+              <div>
+                <div class="booking-feature-title">Walk-ins Welcome</div>
+                <div class="booking-feature-desc">No appointment? No problem. Come in anytime during business hours.</div>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <div class="booking-feature-icon">📞</div>
+              <div>
+                <div class="booking-feature-title">Confirmed by Phone</div>
+                <div class="booking-feature-desc">We'll call you back within a few hours to lock in your time.</div>
+              </div>
+            </div>
+            <div class="booking-feature">
+              <div class="booking-feature-icon">✂️</div>
+              <div>
+                <div class="booking-feature-title">Any Service, Any Barber</div>
+                <div class="booking-feature-desc">Request your preferred service and we'll make sure we're ready for you.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: form -->
+        <div class="reveal" style="transition-delay:0.12s">
+          <div class="booking-form">
+            <h3 class="booking-form-title">Book an Appointment</h3>
+            <p class="booking-form-sub">We'll call to confirm — usually within a few hours.</p>
+
+            <form id="booking-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="first-name">First Name</label>
+                  <input class="form-input" type="text" id="first-name" name="first-name" placeholder="John" required autocomplete="given-name" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="last-name">Last Name</label>
+                  <input class="form-input" type="text" id="last-name" name="last-name" placeholder="Smith" required autocomplete="family-name" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="phone">Phone Number</label>
+                  <input class="form-input" type="tel" id="phone" name="phone" placeholder="(602) 555-0100" required autocomplete="tel" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="email">Email (optional)</label>
+                  <input class="form-input" type="email" id="email" name="email" placeholder="john@email.com" autocomplete="email" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="service">Service</label>
+                <select class="form-input" id="service" name="service" required>
+                  <option value="" disabled selected>Select a service…</option>
+                  <option>Haircut</option>
+                  <option>Scissor Cut</option>
+                  <option>Skin Fade</option>
+                  <option>Hot Towel Shave</option>
+                  <option>Beard Trim</option>
+                  <option>Head Shave</option>
+                  <option>Cut + Beard Combo</option>
+                  <option>Other / Not Sure</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="date">Preferred Date</label>
+                  <input class="form-input" type="date" id="date" name="date" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="time">Preferred Time</label>
+                  <select class="form-input" id="time" name="time" required>
+                    <option value="" disabled selected>Select a time…</option>
+                    <option>9:00 AM</option>
+                    <option>9:30 AM</option>
+                    <option>10:00 AM</option>
+                    <option>10:30 AM</option>
+                    <option>11:00 AM</option>
+                    <option>11:30 AM</option>
+                    <option>12:00 PM</option>
+                    <option>12:30 PM</option>
+                    <option>1:00 PM</option>
+                    <option>1:30 PM</option>
+                    <option>2:00 PM</option>
+                    <option>2:30 PM</option>
+                    <option>3:00 PM</option>
+                    <option>3:30 PM</option>
+                    <option>4:00 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="notes">Notes (optional)</label>
+                <textarea class="form-input" id="notes" name="notes" rows="3" placeholder="Any special requests or preferences…" style="resize:vertical;"></textarea>
+              </div>
+
+              <button type="submit" class="form-submit">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+                Request Appointment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="services-header reveal">
+        <p class="section-label">What We Do</p>
+        <h2 class="section-title">Precision Cuts.<br>Every Time.</h2>
+        <p class="section-sub">Classic barbering techniques executed with care and precision — the way it's meant to be done.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal" style="transition-delay:0.05s">
+          <div class="service-icon">✂️</div>
+          <div class="service-name">Scissor Cut</div>
+          <p class="service-desc">A hallmark of the trade. Hand-cut with precision shears for a clean, natural finish tailored to your style.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.1s">
+          <div class="service-icon">💈</div>
+          <div class="service-name">Fade</div>
+          <p class="service-desc">Smooth gradient blending from skin to length. Crisp lines, seamless transitions, no sharp edges.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.15s">
+          <div class="service-icon">🪒</div>
+          <div class="service-name">Hot Towel Shave</div>
+          <p class="service-desc">The classic gentleman's ritual — warm towels, rich lather, and a straight razor for the closest shave possible.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.2s">
+          <div class="service-icon">🧔</div>
+          <div class="service-name">Beard Trim</div>
+          <p class="service-desc">Shape, define, and clean up your beard with expert sculpting that complements your face structure.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.25s">
+          <div class="service-icon">💆</div>
+          <div class="service-name">Head Shave</div>
+          <p class="service-desc">Smooth and clean from start to finish. Prep, shave, and skin care — a full head shave experience.</p>
+        </div>
+        <div class="service-card reveal" style="transition-delay:0.3s">
+          <div class="service-icon">🧒</div>
+          <div class="service-name">Men's Haircut</div>
+          <p class="service-desc">Classic men's cuts tailored to your preference — consultation included, results guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img-wrap reveal">
+          <img src="https://placehold.co/600x750/1A1710/C49A2A?text=Gentleman%27s+Barber+Shop" alt="Inside Gentleman's Barber Shop" />
+        </div>
+        <div class="about-text reveal" style="transition-delay:0.1s">
+          <span class="about-accent"></span>
+          <p class="section-label">Our Story</p>
+          <h2 class="section-title">Old-School Craft.<br>Modern Standards.</h2>
+          <p>Gentleman's Barber Shop has been a fixture on East Thomas Road, serving the Phoenix community with the kind of barbering that's hard to find these days — careful, patient, and personal.</p>
+          <p>Every client that sits in the chair gets our full attention. No rush, no cookie-cutter cuts. Just real barbering done right, every single visit.</p>
+          <p>Whether you're coming in for a quick cleanup or a full hot towel shave experience, you'll leave looking and feeling sharper than when you walked in.</p>
+          <div style="margin-top:2rem;">
+            <a href="#booking" class="btn-primary">Book an Appointment</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hours & Info -->
+  <section id="info">
+    <div class="container">
+      <div class="info-grid">
+        <div class="reveal">
+          <p class="section-label">When We're Open</p>
+          <h2 class="section-title">Hours of<br>Operation</h2>
+          <table class="hours-table" aria-label="Business hours">
+            <tbody>
+              <tr><td>Monday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Tuesday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Wednesday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Thursday</td><td>9:00 AM – 5:00 PM</td></tr>
+              <tr><td>Friday</td><td>9:00 AM – 4:00 PM</td></tr>
+              <tr><td>Saturday</td><td class="closed">Closed</td></tr>
+              <tr><td>Sunday</td><td>9:00 AM – 3:00 PM</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal" style="transition-delay:0.1s">
+          <p class="section-label">Find Us</p>
+          <h2 class="section-title">Location &amp;<br>Contact</h2>
+          <div class="location-card">
+            <div class="location-detail">
+              <div class="location-icon">📍</div>
+              <div>
+                <div class="location-detail-label">Address</div>
+                <div class="location-detail-value">
+                  <a href="https://maps.google.com/?q=3632+E+Thomas+Rd+Phoenix+AZ+85018" target="_blank" rel="noopener">3632 E Thomas Rd<br>Phoenix, AZ 85018</a>
+                </div>
+              </div>
+            </div>
+            <div class="location-detail">
+              <div class="location-icon">📞</div>
+              <div>
+                <div class="location-detail-label">Phone</div>
+                <div class="location-detail-value"><a href="tel:6022637643">(602) 263-7643</a></div>
+              </div>
+            </div>
+            <div class="location-detail">
+              <div class="location-icon">🗓️</div>
+              <div>
+                <div class="location-detail-label">Walk-ins</div>
+                <div class="location-detail-value">Welcome — no appointment needed</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="container" style="position:relative;z-index:1;">
+      <div class="reveal">
+        <h2 class="cta-title">Ready for a Fresh Cut?</h2>
+        <p class="cta-sub">Book online, walk in, or call ahead — we're open 6 days a week.</p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="#booking" class="btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Book Appointment
+          </a>
+          <a href="tel:6022637643" class="btn-ghost">Call (602) 263-7643</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-brand">Gentleman's Barber Shop</span>
+      <span class="footer-copy">3632 E Thomas Rd, Phoenix, AZ 85018</span>
+      <ul class="footer-links">
+        <li><a href="tel:6022637643">(602) 263-7643</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Highlight today's hours
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const today = days[new Date().getDay()];
+    document.querySelectorAll('.hours-table tr').forEach(row => {
+      if (row.cells[0] && row.cells[0].textContent.trim() === today) row.classList.add('hours-today');
+    });
+
+    // Set min date on date picker to today
+    const dateInput = document.getElementById('date');
+    const todayStr = new Date().toISOString().split('T')[0];
+    dateInput.min = todayStr;
+    dateInput.value = todayStr;
+
+    // Booking form submit
+    document.getElementById('booking-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Basic validation
+      const required = this.querySelectorAll('[required]');
+      let valid = true;
+      required.forEach(field => {
+        field.style.borderColor = '';
+        if (!field.value.trim()) {
+          field.style.borderColor = '#c0392b';
+          valid = false;
+        }
+      });
+
+      if (!valid) return;
+
+      // Show toast
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 5000);
+
+      // Reset form
+      this.reset();
+      dateInput.value = todayStr;
+    });
+  </script>
+
+</body>
+</html>
